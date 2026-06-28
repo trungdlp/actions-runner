@@ -11,6 +11,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
         pkg-config \
+    && mkdir -p /usr/share/dotnet \
+    && chown -R runner:runner /usr/share/dotnet \
     && rm -rf /var/lib/apt/lists/*
+
+ENV DOTNET_INSTALL_DIR=/usr/share/dotnet
+ENV PATH="${DOTNET_INSTALL_DIR}:${PATH}"
 
 USER runner
